@@ -7,7 +7,11 @@ export default function AppHeader({ isDark, onThemeChange }: AppHeaderProps) {
   return (
     <Box
       component="header"
-      sx={{ bgcolor: 'background.paper', borderBottom: 1, borderColor: 'divider' }}
+      sx={{
+        bgcolor: 'surfaces.header',
+        borderBottom: 1,
+        borderColor: 'divider',
+      }}
     >
       <Stack
         direction="row"

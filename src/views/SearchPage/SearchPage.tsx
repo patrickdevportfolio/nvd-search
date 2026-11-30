@@ -5,8 +5,8 @@ import LoadingPanel from '../../components/LoadingPanel'
 import ResultsList from '../../components/ResultsList'
 import SearchForm from '../../components/SearchForm'
 import StatusPanel from '../../components/StatusPanel'
-import { contentWidth, gutters } from '../../theme/layout'
 import { useSearchControls } from './hooks/useSearchControls'
+import { searchPageStyles } from './SearchPage.styles'
 
 export default function SearchPage() {
   const { active, value, search, change, submit, goToPage } = useSearchControls()
@@ -74,30 +74,34 @@ export default function SearchPage() {
   }
 
   return (
-    <Stack
-      spacing={{ xs: 2.5, sm: 3.5 }}
-      sx={{ maxWidth: contentWidth, mx: 'auto', px: gutters, py: { xs: 3, sm: 5 } }}
-    >
-      <Box>
-        <Typography
-          component="h1"
-          sx={{ typography: 'h1', fontSize: { xs: '2.25rem', sm: '3.25rem' } }}
-        >
-          NVD Search
-        </Typography>
-        <Typography
-          color="text.secondary"
-          sx={{ mt: 1 }}
-        >
-          Search the National Vulnerability Database by software or keyword.
-        </Typography>
+    <>
+      <Box sx={searchPageStyles.hero}>
+        <Box sx={searchPageStyles.heroContent}>
+          <Typography
+            component="h1"
+            sx={{ typography: 'h1', fontSize: { xs: '2.25rem', sm: '3.25rem' } }}
+          >
+            NVD Search
+          </Typography>
+          <Typography
+            color="text.secondary"
+            sx={{ mt: 1 }}
+          >
+            Search the National Vulnerability Database by software or keyword.
+          </Typography>
+        </Box>
       </Box>
-      <SearchForm
-        value={value}
-        onChange={change}
-        onSubmit={submit}
-      />
-      {renderResults()}
-    </Stack>
+      <Stack
+        spacing={{ xs: 2.5, sm: 3.5 }}
+        sx={searchPageStyles.searchContent}
+      >
+        <SearchForm
+          value={value}
+          onChange={change}
+          onSubmit={submit}
+        />
+        {renderResults()}
+      </Stack>
+    </>
   )
 }
