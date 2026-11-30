@@ -8,7 +8,7 @@ import { mapSummary } from './utils/mapSummary'
 export const nvdApi = createApi({
   reducerPath: 'nvd',
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://services.nvd.nist.gov/rest/json/cves/2.0',
+    baseUrl: new URL('/api/nvd/cves', window.location.origin).href,
     timeout: 15_000,
   }),
   endpoints: (build) => ({

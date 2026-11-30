@@ -32,6 +32,7 @@ Use `npm run test:watch` while developing and `npm run preview` to serve the pro
 - Search submits after a 350 ms pause, or immediately on Enter or Search. RTK Query caches requests by keyword, filters and page. Each request fetches ten results.
 - NVD searches vulnerability descriptions. The severity filter uses CVSS v3. Exact phrase applies to multiple words. A single word can match the start of a longer word.
 - Live searches require internet access and are subject to NVD availability and limits. The app uses public data without an API key.
-- A production host must serve the app shell for direct navigation to `/cve/:cveId`.
+- Vite forwards `/api/nvd/cves` to the NVD CVE API during local development and preview. The same-origin route preserves HTTP errors such as 429 for the browser.
+- A production host must forward `/api/nvd/cves` to `https://services.nvd.nist.gov/rest/json/cves/2.0`, preserving query parameters and status codes, and serve the app shell for direct navigation to `/cve/:cveId`.
 
 [Read the NVD API documentation](https://nvd.nist.gov/developers/vulnerabilities).

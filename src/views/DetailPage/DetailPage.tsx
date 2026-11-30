@@ -3,6 +3,7 @@ import { Button, Stack } from '@mui/material'
 import { skipToken } from '@reduxjs/toolkit/query'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { useDetailQuery } from '../../api/nvdApi'
+import { getRateLimitNotice } from '../../api/utils/getRateLimitNotice'
 import CveRecord from '../../components/CveRecord'
 import LoadingPanel from '../../components/LoadingPanel'
 import StatusPanel from '../../components/StatusPanel'
@@ -13,7 +14,7 @@ export default function DetailPage() {
   const { state } = useLocation()
   const id = cveId.toUpperCase()
   const isValid = /^CVE-\d{4}-\d{4,}$/.test(id)
-  const { currentData, isError, isFetching, refetch } = useDetailQuery(
+  const { currentData, error, isError, isFetching, refetch } = useDetailQuery(
     isValid ? id : skipToken,
   )
   const search =
@@ -27,11 +28,15 @@ export default function DetailPage() {
     }
 
     if (isError) {
+      const notice = getRateLimitNotice(error) ?? {
+        title: 'Details unavailable',
+        message: 'We couldn’t load this CVE from NVD. Try again in a moment.',
+      }
+
       return (
         <StatusPanel
           kind="error"
-          title="Details unavailable"
-          message="We couldn’t load this CVE from NVD. Try again in a moment."
+          {...notice}
           onRetry={refetch}
         />
       )

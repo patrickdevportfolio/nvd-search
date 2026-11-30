@@ -7,11 +7,11 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 import App from '..'
 import {
   mockedCve,
+  mockedNvdEndpoint,
   mockedNvdResponse,
   mockedSecondCve,
 } from '../../testing/mockedNvdResponses'
 
-const endpoint = 'https://services.nvd.nist.gov/rest/json/cves/2.0'
 const server = setupServer()
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 afterEach(() => server.resetHandlers())
@@ -28,7 +28,9 @@ function open(path = '/') {
 describe('When the user types a keyword', () => {
   it('should wait for a pause and show the results', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
-    server.use(http.get(endpoint, () => HttpResponse.json(mockedNvdResponse())))
+    server.use(
+      http.get(mockedNvdEndpoint, () => HttpResponse.json(mockedNvdResponse())),
+    )
     open()
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'Safari' } })
     act(() => vi.advanceTimersByTime(349))
@@ -43,7 +45,7 @@ describe('When the user types a keyword', () => {
 describe('When the user opens a CVE from a shared search', () => {
   it('should preserve the search options and page on return', async () => {
     server.use(
-      http.get(endpoint, ({ request }) => {
+      http.get(mockedNvdEndpoint, ({ request }) => {
         const params = new URL(request.url).searchParams
         if (params.get('cveIds') === mockedCve.id) {
           return HttpResponse.json(mockedNvdResponse())
@@ -85,8 +87,8 @@ describe('When the user opens a CVE from a shared search', () => {
 describe('When the API reports an error', () => {
   it('should let the user retry a search and get an empty state', async () => {
     server.use(
-      http.get(endpoint, () => HttpResponse.error(), { once: true }),
-      http.get(endpoint, () => HttpResponse.json(mockedNvdResponse([]))),
+      http.get(mockedNvdEndpoint, () => HttpResponse.error(), { once: true }),
+      http.get(mockedNvdEndpoint, () => HttpResponse.json(mockedNvdResponse([]))),
     )
     const user = userEvent.setup()
     open('/?q=Safari')

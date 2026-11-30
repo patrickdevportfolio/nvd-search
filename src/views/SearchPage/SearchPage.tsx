@@ -1,6 +1,7 @@
 import { Box, Stack, Typography } from '@mui/material'
 import { skipToken } from '@reduxjs/toolkit/query'
 import { useSearchQuery } from '../../api/nvdApi'
+import { getRateLimitNotice } from '../../api/utils/getRateLimitNotice'
 import LoadingPanel from '../../components/LoadingPanel'
 import ResultsList from '../../components/ResultsList'
 import SearchForm from '../../components/SearchForm'
@@ -10,7 +11,7 @@ import { searchPageStyles } from './SearchPage.styles'
 
 export default function SearchPage() {
   const { active, value, search, change, submit, goToPage } = useSearchControls()
-  const { currentData, isError, isFetching, refetch } = useSearchQuery(
+  const { currentData, error, isError, isFetching, refetch } = useSearchQuery(
     active.q ? active : skipToken,
   )
 
@@ -20,7 +21,7 @@ export default function SearchPage() {
         <StatusPanel
           kind="intro"
           title="Start with a search"
-          message="Try a product such as Safari or a phrase from a vulnerability description."
+          message="Try a keyword such as Microsoft or a phrase from a vulnerability description."
         />
       )
     }
@@ -30,11 +31,15 @@ export default function SearchPage() {
     }
 
     if (isError) {
+      const notice = getRateLimitNotice(error) ?? {
+        title: 'Search unavailable',
+        message: 'We couldn’t load results from NVD. Try again in a moment.',
+      }
+
       return (
         <StatusPanel
           kind="error"
-          title="Search unavailable"
-          message="We couldn’t load results from NVD. Try again in a moment."
+          {...notice}
           onRetry={refetch}
         />
       )

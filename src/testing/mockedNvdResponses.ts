@@ -1,5 +1,7 @@
 import type { NvdCve, NvdResponse } from '../api/nvd.types'
 
+export const mockedNvdEndpoint = window.location.origin + '/api/nvd/cves'
+
 export const mockedCve: NvdCve = {
   id: 'CVE-2025-1234',
   published: '2025-01-02T00:00:00',

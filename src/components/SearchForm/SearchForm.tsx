@@ -34,7 +34,7 @@ export default function SearchForm({ value, onChange, onSubmit }: SearchFormProp
           fullWidth
           type="search"
           label="Keyword"
-          placeholder="e.g. Safari"
+          placeholder="e.g. Microsoft"
           autoComplete="off"
           value={value.q}
           onChange={(event) => onChange({ q: event.target.value })}

@@ -7,12 +7,16 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import DetailPage from '..'
 import { createStore } from '../../../store/store'
-import { mockedNvdResponse } from '../../../testing/mockedNvdResponses'
+import {
+  mockedNvdEndpoint,
+  mockedNvdResponse,
+} from '../../../testing/mockedNvdResponses'
 
-const endpoint = 'https://services.nvd.nist.gov/rest/json/cves/2.0'
 const server = setupServer(
-  http.get(endpoint, () => new HttpResponse(null, { status: 503 }), { once: true }),
-  http.get(endpoint, () => HttpResponse.json(mockedNvdResponse([]))),
+  http.get(mockedNvdEndpoint, () => new HttpResponse(null, { status: 503 }), {
+    once: true,
+  }),
+  http.get(mockedNvdEndpoint, () => HttpResponse.json(mockedNvdResponse([]))),
 )
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 afterAll(() => server.close())
