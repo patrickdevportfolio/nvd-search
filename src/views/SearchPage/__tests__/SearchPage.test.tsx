@@ -43,6 +43,44 @@ describe('When the user submits a draft before the pause is over', () => {
   })
 })
 
+describe('When the user repeats the current search', () => {
+  it('should replace cached results with freshly fetched results', async () => {
+    let hasReturnedInitialResults = false
+    const updatedCve = {
+      ...mockedCve,
+      descriptions: [{ lang: 'en', value: 'Freshly updated vulnerability details.' }],
+    }
+
+    server.use(
+      http.get(mockedNvdEndpoint, () => {
+        if (!hasReturnedInitialResults) {
+          hasReturnedInitialResults = true
+          return HttpResponse.json(mockedNvdResponse())
+        }
+
+        return HttpResponse.json(mockedNvdResponse([updatedCve]))
+      }),
+    )
+
+    const user = userEvent.setup()
+
+    render(
+      <Provider store={createStore()}>
+        <MemoryRouter initialEntries={['/?q=Microsoft']}>
+          <SearchPage />
+        </MemoryRouter>
+      </Provider>,
+    )
+
+    expect(await screen.findByText('An example Safari vulnerability.')).toBeVisible()
+    await user.click(screen.getByRole('button', { name: 'Search' }))
+
+    expect(
+      await screen.findByText('Freshly updated vulnerability details.'),
+    ).toBeVisible()
+  })
+})
+
 describe('When NVD rate-limits a search', () => {
   it.each([
     ['JSON', () => HttpResponse.json({}, { status: 429 })],

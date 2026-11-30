@@ -1,5 +1,6 @@
 import { Box, Stack, Typography } from '@mui/material'
 import { skipToken } from '@reduxjs/toolkit/query'
+import type { FormEvent } from 'react'
 import { useSearchQuery } from '../../api/nvdApi'
 import { getRateLimitNotice } from '../../api/utils/getRateLimitNotice'
 import LoadingPanel from '../../components/LoadingPanel'
@@ -8,12 +9,25 @@ import SearchForm from '../../components/SearchForm'
 import StatusPanel from '../../components/StatusPanel'
 import { useSearchControls } from './hooks/useSearchControls'
 import { searchPageStyles } from './SearchPage.styles'
+import { writeSearch } from './utils/writeSearch'
 
 export default function SearchPage() {
   const { active, value, search, change, submit, goToPage } = useSearchControls()
   const { currentData, error, isError, isFetching, refetch } = useSearchQuery(
     active.q ? active : skipToken,
   )
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    const isCurrentSearch = Boolean(
+      active.q && writeSearch(value) === writeSearch(active),
+    )
+
+    submit(event)
+
+    if (isCurrentSearch) {
+      refetch()
+    }
+  }
 
   function renderResults() {
     if (!active.q) {
@@ -103,7 +117,7 @@ export default function SearchPage() {
         <SearchForm
           value={value}
           onChange={change}
-          onSubmit={submit}
+          onSubmit={handleSubmit}
         />
         {renderResults()}
       </Stack>
