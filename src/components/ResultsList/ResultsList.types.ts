@@ -8,5 +8,7 @@ export type ResultsListProps = {
   page: number
   /** Search URL parameters to restore when returning from a CVE. */
   search: string
+  /** Called before leaving the list for a result in the current tab. */
+  onOpenDetail?: () => void
   onPageChange: (page: number) => void
 }

@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { setupServer } from 'msw/node'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, useNavigate } from 'react-router-dom'
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import App from '..'
 import {
@@ -43,6 +43,41 @@ describe('When the user types a keyword', () => {
 })
 
 describe('When the user opens a CVE from a shared search', () => {
+  it.each(['Back to search', 'Browser back'])(
+    'should restore the previous scroll position after using %s',
+    async (backAction) => {
+      function BrowserBack() {
+        const navigate = useNavigate()
+        return <button onClick={() => navigate(-1)}>Browser back</button>
+      }
+
+      server.use(
+        http.get(mockedNvdEndpoint, () => HttpResponse.json(mockedNvdResponse())),
+      )
+      const scrollY = vi.spyOn(window, 'scrollY', 'get').mockReturnValue(720)
+
+      try {
+        const user = userEvent.setup()
+        render(
+          <MemoryRouter initialEntries={['/?q=Safari&page=2']}>
+            <BrowserBack />
+            <App />
+          </MemoryRouter>,
+        )
+
+        await user.click(await screen.findByRole('link', { name: mockedCve.id }))
+        expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 0 })
+        scrollY.mockReturnValue(0)
+
+        await user.click(screen.getByText(backAction, { exact: true }))
+        expect(await screen.findByRole('link', { name: mockedCve.id })).toBeVisible()
+        expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 720 })
+      } finally {
+        scrollY.mockRestore()
+      }
+    },
+  )
+
   it('should preserve the search options and page on return', async () => {
     server.use(
       http.get(mockedNvdEndpoint, ({ request }) => {

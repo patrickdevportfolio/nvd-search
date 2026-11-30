@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Box, CssBaseline, Link, Stack, ThemeProvider, Typography } from '@mui/material'
 import { Provider } from 'react-redux'
 import { Link as RouterLink, Route, Routes, useLocation } from 'react-router-dom'
@@ -9,16 +9,27 @@ import { contentWidth, gutters, spacings } from '../theme/layout'
 import { darkTheme, lightTheme } from '../theme/theme'
 import DetailPage from '../views/DetailPage'
 import SearchPage from '../views/SearchPage'
+import type { SearchScrollPosition } from '../views/SearchPage/SearchPage.types'
 import { useColorMode } from './hooks/useColorMode'
 
 export default function App() {
   const [store] = useState(createStore)
   const { isDark, setIsDark } = useColorMode()
   const main = useRef<HTMLElement>(null)
+  const searchScrollRef = useRef<SearchScrollPosition>(null)
   const { pathname } = useLocation()
   const previous = useRef(pathname)
 
   useEffect(() => {
+    const previousRestoration = window.history.scrollRestoration
+    window.history.scrollRestoration = 'manual'
+
+    return () => {
+      window.history.scrollRestoration = previousRestoration
+    }
+  }, [])
+
+  useLayoutEffect(() => {
     if (previous.current === pathname) {
       return
     }
@@ -64,7 +75,7 @@ export default function App() {
             <Routes>
               <Route
                 path="/"
-                element={<SearchPage />}
+                element={<SearchPage searchScrollRef={searchScrollRef} />}
               />
               <Route
                 path="/cve/:cveId"

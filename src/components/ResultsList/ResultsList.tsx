@@ -18,6 +18,7 @@ export default function ResultsList({
   total,
   page,
   search,
+  onOpenDetail,
   onPageChange,
 }: ResultsListProps) {
   const pageCount = Math.ceil(total / pageSize)
@@ -72,6 +73,7 @@ export default function ResultsList({
             <CveCard
               record={record}
               search={search}
+              onOpenDetail={onOpenDetail}
             />
           </Box>
         ))}

@@ -2,7 +2,8 @@ import { spacings } from '../../theme/layout'
 import { Box, Stack, Typography } from '@mui/material'
 import { skipToken } from '@reduxjs/toolkit/query'
 import type { FormEvent } from 'react'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useSearchQuery } from '../../api/nvdApi'
 import { getRateLimitNotice } from '../../api/utils/getRateLimitNotice'
 import LoadingPanel from '../../components/LoadingPanel'
@@ -12,15 +13,43 @@ import SearchForm from '../../components/SearchForm'
 import StatusPanel from '../../components/StatusPanel'
 import { useSearchControls } from './hooks/useSearchControls'
 import { searchPageStyles } from './SearchPage.styles'
+import type { SearchPageProps } from './SearchPage.types'
 import { writeSearch } from './utils/writeSearch'
 
-export default function SearchPage() {
+export default function SearchPage({ searchScrollRef }: SearchPageProps) {
   const { active, value, search, change, submit, goToPage } = useSearchControls()
+  const { key, state } = useLocation()
   const searchInput = useRef<HTMLInputElement>(null)
   const results = useRef<HTMLDivElement>(null)
+  const restoredKey = useRef<string>(null)
   const { currentData, error, isError, isFetching, refetch } = useSearchQuery(
     active.q ? active : skipToken,
   )
+
+  useEffect(() => {
+    const saved = searchScrollRef?.current
+    if (
+      !saved ||
+      isFetching ||
+      isError ||
+      !currentData?.records.length ||
+      restoredKey.current === key
+    ) {
+      return
+    }
+
+    const returnKey = state?.searchLocationKey ?? key
+    if (returnKey === saved.locationKey) {
+      window.scrollTo({ top: saved.top })
+      restoredKey.current = key
+    }
+  }, [currentData, isError, isFetching, key, searchScrollRef, state])
+
+  function rememberSearchScroll() {
+    if (searchScrollRef) {
+      searchScrollRef.current = { locationKey: key, top: window.scrollY }
+    }
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     const isCurrentSearch = Boolean(
@@ -105,6 +134,7 @@ export default function SearchPage() {
         total={currentData.total}
         page={active.page}
         search={search}
+        onOpenDetail={rememberSearchScroll}
         onPageChange={handlePageChange}
       />
     )

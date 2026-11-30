@@ -68,6 +68,7 @@ export default function DetailPage() {
       <Button
         component={Link}
         to={{ pathname: '/', search }}
+        state={{ searchLocationKey: state?.searchLocationKey }}
         startIcon={<ArrowBack />}
         sx={{ alignSelf: 'flex-start' }}
       >
