@@ -36,6 +36,9 @@ const sharedOptions = {
     },
     MuiCssBaseline: {
       styleOverrides: {
+        html: {
+          scrollbarGutter: 'stable',
+        },
         ':focus-visible': {
           outline: '3px solid #20a685',
           outlineOffset: 3,
