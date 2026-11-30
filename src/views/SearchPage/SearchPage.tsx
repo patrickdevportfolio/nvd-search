@@ -1,0 +1,103 @@
+import { Box, Stack, Typography } from '@mui/material'
+import { skipToken } from '@reduxjs/toolkit/query'
+import { useSearchQuery } from '../../api/nvdApi'
+import LoadingPanel from '../../components/LoadingPanel'
+import ResultsList from '../../components/ResultsList'
+import SearchForm from '../../components/SearchForm'
+import StatusPanel from '../../components/StatusPanel'
+import { contentWidth, gutters } from '../../theme/layout'
+import { useSearchControls } from './hooks/useSearchControls'
+
+export default function SearchPage() {
+  const { active, value, search, change, submit, goToPage } = useSearchControls()
+  const { currentData, isError, isFetching, refetch } = useSearchQuery(
+    active.q ? active : skipToken,
+  )
+
+  function renderResults() {
+    if (!active.q) {
+      return (
+        <StatusPanel
+          kind="intro"
+          title="Start with a search"
+          message="Try a product such as Safari or a phrase from a vulnerability description."
+        />
+      )
+    }
+
+    if (isFetching || (!currentData && !isError)) {
+      return <LoadingPanel kind="results" />
+    }
+
+    if (isError) {
+      return (
+        <StatusPanel
+          kind="error"
+          title="Search unavailable"
+          message="We couldn’t load results from NVD. Try again in a moment."
+          onRetry={refetch}
+        />
+      )
+    }
+
+    if (!currentData?.total) {
+      return (
+        <StatusPanel
+          kind="empty"
+          title="No vulnerabilities found"
+          message="Try a different keyword or broaden the filters."
+        />
+      )
+    }
+
+    if (!currentData.records.length) {
+      return (
+        <StatusPanel
+          kind="empty"
+          title="No results on this page"
+          message="Return to the first page to see the available records."
+          onRetry={() => goToPage(1)}
+          retryLabel="Go to first page"
+        />
+      )
+    }
+
+    return (
+      <ResultsList
+        records={currentData.records}
+        total={currentData.total}
+        page={active.page}
+        search={search}
+        onPageChange={goToPage}
+      />
+    )
+  }
+
+  return (
+    <Stack
+      spacing={{ xs: 2.5, sm: 3.5 }}
+      sx={{ maxWidth: contentWidth, mx: 'auto', px: gutters, py: { xs: 3, sm: 5 } }}
+    >
+      <Box>
+        <Typography
+          component="h1"
+          sx={{ typography: 'h1', fontSize: { xs: '2.25rem', sm: '3.25rem' } }}
+        >
+          NVD Search
+        </Typography>
+        <Typography
+          color="text.secondary"
+          sx={{ mt: 1 }}
+        >
+          Search the National Vulnerability Database by software or keyword.
+        </Typography>
+      </Box>
+      <SearchForm
+        value={value}
+        onChange={change}
+        onSubmit={submit}
+      />
+      {renderResults()}
+    </Stack>
+  )
+}
