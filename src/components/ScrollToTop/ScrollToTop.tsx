@@ -1,17 +1,16 @@
 import ArrowUpward from '@mui/icons-material/ArrowUpward'
-import { IconButton, useMediaQuery, useTheme } from '@mui/material'
+import { IconButton, useMediaQuery } from '@mui/material'
 import { useEffect, useState } from 'react'
 import { spacings } from '../../theme/layout'
 import type { ScrollToTopProps } from './ScrollToTop.types'
 
 export default function ScrollToTop({ searchInput }: ScrollToTopProps) {
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
+  const isReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   const [isSearchAboveViewport, setIsSearchAboveViewport] = useState(false)
 
   useEffect(() => {
     const input = searchInput.current
-    if (!isMobile || !input || typeof IntersectionObserver === 'undefined') {
+    if (!input || typeof IntersectionObserver === 'undefined') {
       return
     }
 
@@ -23,9 +22,9 @@ export default function ScrollToTop({ searchInput }: ScrollToTopProps) {
     observer.observe(input)
 
     return () => observer.disconnect()
-  }, [isMobile, searchInput])
+  }, [searchInput])
 
-  if (!isMobile || !isSearchAboveViewport) {
+  if (!isSearchAboveViewport) {
     return null
   }
 
@@ -33,7 +32,7 @@ export default function ScrollToTop({ searchInput }: ScrollToTopProps) {
     <IconButton
       aria-label="Back to top"
       onClick={(event) => {
-        window.scrollTo({ top: 0 })
+        window.scrollTo({ top: 0, behavior: isReducedMotion ? 'instant' : 'smooth' })
 
         if (event.detail === 0) {
           searchInput.current?.focus({ preventScroll: true })
