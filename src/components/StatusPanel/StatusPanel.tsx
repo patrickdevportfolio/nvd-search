@@ -1,3 +1,5 @@
+import { fontWeights } from '../../theme/typography'
+import { spacings } from '../../theme/layout'
 import CloudOff from '@mui/icons-material/CloudOff'
 import ManageSearch from '@mui/icons-material/ManageSearch'
 import SearchOff from '@mui/icons-material/SearchOff'
@@ -23,10 +25,10 @@ export default function StatusPanel({
   return (
     <Paper
       variant="outlined"
-      sx={{ px: 2, py: { xs: 4, sm: 5 } }}
+      sx={{ px: spacings.lg, py: { xs: spacings.section, sm: spacings.sectionWide } }}
     >
       <Stack
-        spacing={1.5}
+        spacing={spacings.md}
         sx={{ alignItems: 'center', textAlign: 'center' }}
       >
         <Box
@@ -46,7 +48,7 @@ export default function StatusPanel({
           <Typography
             component="h2"
             variant="h6"
-            sx={{ fontWeight: 700 }}
+            sx={{ fontWeight: fontWeights.bold }}
           >
             {title}
           </Typography>

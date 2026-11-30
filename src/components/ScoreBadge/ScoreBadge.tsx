@@ -1,24 +1,8 @@
+import { fontWeights } from '../../theme/typography'
+import { spacings } from '../../theme/layout'
 import { Chip, Stack } from '@mui/material'
+import { severityColors } from '../../theme/palettes'
 import type { ScoreBadgeProps } from './ScoreBadge.types'
-
-const severityColors: Record<string, { background: string; foreground: string }> = {
-  CRITICAL: {
-    background: '#ffdfde',
-    foreground: '#8a2322',
-  },
-  HIGH: {
-    background: '#ffe8d9',
-    foreground: '#823b20',
-  },
-  MEDIUM: {
-    background: '#fff1cb',
-    foreground: '#614800',
-  },
-  LOW: {
-    background: '#dff3ea',
-    foreground: '#205a43',
-  },
-}
 
 export default function ScoreBadge({ score }: ScoreBadgeProps) {
   if (!score) {
@@ -39,7 +23,7 @@ export default function ScoreBadge({ score }: ScoreBadgeProps) {
     <Stack
       direction="row"
       useFlexGap
-      spacing={0.75}
+      spacing={spacings.xs}
       sx={{ flexWrap: 'wrap' }}
     >
       {label && (
@@ -50,7 +34,7 @@ export default function ScoreBadge({ score }: ScoreBadgeProps) {
             tone && {
               bgcolor: tone.background,
               color: tone.foreground,
-              fontWeight: 700,
+              fontWeight: fontWeights.bold,
             }
           }
         />

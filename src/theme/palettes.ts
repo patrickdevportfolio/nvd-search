@@ -56,3 +56,25 @@ export const lightPalette = {
   },
   divider: '#cad8d0',
 } satisfies PaletteOptions
+
+export const severityColors: Record<
+  string,
+  { background: string; foreground: string }
+> = {
+  CRITICAL: {
+    background: '#ffdfde',
+    foreground: '#8a2322',
+  },
+  HIGH: {
+    background: '#ffe8d9',
+    foreground: '#823b20',
+  },
+  MEDIUM: {
+    background: '#fff1cb',
+    foreground: '#614800',
+  },
+  LOW: {
+    background: '#dff3ea',
+    foreground: '#205a43',
+  },
+}

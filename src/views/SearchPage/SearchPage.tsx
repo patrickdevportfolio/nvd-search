@@ -1,10 +1,13 @@
+import { spacings } from '../../theme/layout'
 import { Box, Stack, Typography } from '@mui/material'
 import { skipToken } from '@reduxjs/toolkit/query'
 import type { FormEvent } from 'react'
+import { useRef } from 'react'
 import { useSearchQuery } from '../../api/nvdApi'
 import { getRateLimitNotice } from '../../api/utils/getRateLimitNotice'
 import LoadingPanel from '../../components/LoadingPanel'
 import ResultsList from '../../components/ResultsList'
+import ScrollToTop from '../../components/ScrollToTop'
 import SearchForm from '../../components/SearchForm'
 import StatusPanel from '../../components/StatusPanel'
 import { useSearchControls } from './hooks/useSearchControls'
@@ -13,6 +16,8 @@ import { writeSearch } from './utils/writeSearch'
 
 export default function SearchPage() {
   const { active, value, search, change, submit, goToPage } = useSearchControls()
+  const searchInput = useRef<HTMLInputElement>(null)
+  const results = useRef<HTMLDivElement>(null)
   const { currentData, error, isError, isFetching, refetch } = useSearchQuery(
     active.q ? active : skipToken,
   )
@@ -27,6 +32,19 @@ export default function SearchPage() {
     if (isCurrentSearch) {
       refetch()
     }
+  }
+
+  function handlePageChange(page: number) {
+    if (page === active.page) {
+      return
+    }
+
+    const top = results.current?.getBoundingClientRect().top
+    if (top !== undefined && top < 0) {
+      window.scrollTo({ top: window.scrollY + top })
+    }
+
+    goToPage(page)
   }
 
   function renderResults() {
@@ -87,7 +105,7 @@ export default function SearchPage() {
         total={currentData.total}
         page={active.page}
         search={search}
-        onPageChange={goToPage}
+        onPageChange={handlePageChange}
       />
     )
   }
@@ -104,23 +122,25 @@ export default function SearchPage() {
           </Typography>
           <Typography
             color="text.secondary"
-            sx={{ mt: 1 }}
+            sx={{ mt: spacings.sm }}
           >
             Search the National Vulnerability Database by software or keyword.
           </Typography>
         </Box>
       </Box>
       <Stack
-        spacing={{ xs: 2.5, sm: 3.5 }}
+        spacing={{ xs: spacings.xl, sm: spacings.xxlPlus }}
         sx={searchPageStyles.searchContent}
       >
         <SearchForm
           value={value}
+          inputRef={searchInput}
           onChange={change}
           onSubmit={handleSubmit}
         />
-        {renderResults()}
+        <Box ref={results}>{renderResults()}</Box>
       </Stack>
+      <ScrollToTop searchInput={searchInput} />
     </>
   )
 }

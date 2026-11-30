@@ -1,6 +1,6 @@
 import { Box, FormControlLabel, Stack, Switch } from '@mui/material'
 import { Link } from 'react-router-dom'
-import { contentWidth, gutters } from '../../theme/layout'
+import { contentWidth, gutters, spacings } from '../../theme/layout'
 import type { AppHeaderProps } from './AppHeader.types'
 
 export default function AppHeader({ isDark, onThemeChange }: AppHeaderProps) {
@@ -19,7 +19,7 @@ export default function AppHeader({ isDark, onThemeChange }: AppHeaderProps) {
           maxWidth: contentWidth,
           mx: 'auto',
           px: gutters,
-          py: 1.5,
+          py: spacings.md,
           justifyContent: 'space-between',
           alignItems: 'center',
         }}
@@ -38,7 +38,7 @@ export default function AppHeader({ isDark, onThemeChange }: AppHeaderProps) {
           />
         </Box>
         <FormControlLabel
-          sx={{ m: 0 }}
+          sx={{ m: spacings.none }}
           label="Dark mode"
           control={
             <Switch

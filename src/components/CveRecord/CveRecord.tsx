@@ -1,3 +1,5 @@
+import { fontWeights } from '../../theme/typography'
+import { spacings } from '../../theme/layout'
 import OpenInNew from '@mui/icons-material/OpenInNew'
 import { Box, Divider, Link, Paper, Stack, Typography } from '@mui/material'
 import { formatDate } from '../../utils/formatDate'
@@ -7,15 +9,15 @@ import type { CveRecordProps } from './CveRecord.types'
 
 export default function CveRecord({ record }: CveRecordProps) {
   return (
-    <Stack spacing={2}>
+    <Stack spacing={spacings.lg}>
       <Paper
         variant="outlined"
         sx={panel}
       >
-        <Stack spacing={2}>
+        <Stack spacing={spacings.lg}>
           <Stack
             direction={{ xs: 'column', sm: 'row' }}
-            spacing={1.5}
+            spacing={spacings.md}
             sx={{ justifyContent: 'space-between', alignItems: { sm: 'center' } }}
           >
             <Typography
@@ -36,12 +38,12 @@ export default function CveRecord({ record }: CveRecordProps) {
           <Divider />
           <Stack
             direction={{ xs: 'column', sm: 'row' }}
-            spacing={1}
+            spacing={spacings.sm}
             sx={{ justifyContent: 'space-between' }}
           >
             <Stack
               direction="row"
-              spacing={1.5}
+              spacing={spacings.md}
               useFlexGap
               sx={{ flexWrap: 'wrap' }}
             >
@@ -63,7 +65,7 @@ export default function CveRecord({ record }: CveRecordProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-description="Opens in a new tab"
-              sx={{ display: 'inline-flex', gap: 0.75, alignItems: 'center' }}
+              sx={{ display: 'inline-flex', gap: spacings.xs, alignItems: 'center' }}
             >
               View on NVD
               <OpenInNew
@@ -90,15 +92,17 @@ export default function CveRecord({ record }: CveRecordProps) {
         {record.products.length > 0 ? (
           <Stack
             component="ul"
-            spacing={1}
-            sx={{ pl: 2.5, my: 1.5, overflowWrap: 'anywhere' }}
+            spacing={spacings.sm}
+            sx={{ pl: spacings.xl, my: spacings.md, overflowWrap: 'anywhere' }}
           >
             {record.products.map(({ name, versions }) => (
               <Box
                 component="li"
                 key={JSON.stringify([name, versions])}
               >
-                <Typography sx={{ fontWeight: 650 }}>{name}</Typography>
+                <Typography sx={{ fontWeight: fontWeights.semibold }}>
+                  {name}
+                </Typography>
                 <Typography
                   variant="body2"
                   color="text.secondary"
@@ -111,7 +115,7 @@ export default function CveRecord({ record }: CveRecordProps) {
         ) : (
           <Typography
             color="text.secondary"
-            sx={{ mt: 1 }}
+            sx={{ mt: spacings.sm }}
           >
             NVD has no affected product information for this record.
           </Typography>
@@ -133,7 +137,7 @@ export default function CveRecord({ record }: CveRecordProps) {
           </Typography>
           <Typography
             component="code"
-            sx={{ display: 'block', overflowWrap: 'anywhere', mt: 1 }}
+            sx={{ display: 'block', overflowWrap: 'anywhere', mt: spacings.sm }}
           >
             {record.score.vector}
           </Typography>
@@ -155,8 +159,8 @@ export default function CveRecord({ record }: CveRecordProps) {
           </Typography>
           <Stack
             component="ul"
-            spacing={1}
-            sx={{ pl: 2.5, my: 1.5, overflowWrap: 'anywhere' }}
+            spacing={spacings.sm}
+            sx={{ pl: spacings.xl, my: spacings.md, overflowWrap: 'anywhere' }}
           >
             {record.references.map((url) => (
               <Box

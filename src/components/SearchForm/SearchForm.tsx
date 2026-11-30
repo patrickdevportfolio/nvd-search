@@ -1,3 +1,4 @@
+import { spacings } from '../../theme/layout'
 import SearchIcon from '@mui/icons-material/Search'
 import {
   Box,
@@ -17,7 +18,12 @@ import {
 import type { SearchQuery } from '../../api/nvd.types'
 import type { SearchFormProps } from './SearchForm.types'
 
-export default function SearchForm({ value, onChange, onSubmit }: SearchFormProps) {
+export default function SearchForm({
+  value,
+  inputRef,
+  onChange,
+  onSubmit,
+}: SearchFormProps) {
   return (
     <Paper
       component="form"
@@ -25,13 +31,14 @@ export default function SearchForm({ value, onChange, onSubmit }: SearchFormProp
       aria-label="Search vulnerabilities"
       onSubmit={onSubmit}
       variant="outlined"
-      sx={{ p: { xs: 2, sm: 3 } }}
+      sx={{ p: { xs: spacings.lg, sm: spacings.xxl } }}
     >
       <Stack
         direction={{ xs: 'column', sm: 'row' }}
-        spacing={1.5}
+        spacing={spacings.md}
       >
         <TextField
+          inputRef={inputRef}
           fullWidth
           type="search"
           label="Keyword"
@@ -51,7 +58,13 @@ export default function SearchForm({ value, onChange, onSubmit }: SearchFormProp
         </Button>
       </Stack>
       <Box
-        sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, alignItems: 'center', mt: 2 }}
+        sx={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: spacings.sm,
+          alignItems: 'center',
+          mt: spacings.lg,
+        }}
       >
         <Tooltip
           title="Show CVEs whose CVSS v3 severity matches the selected level."
@@ -89,7 +102,7 @@ export default function SearchForm({ value, onChange, onSubmit }: SearchFormProp
           describeChild
         >
           <FormControlLabel
-            sx={{ mx: 0 }}
+            sx={{ mx: spacings.none }}
             label="Known exploited only"
             control={
               <Checkbox
@@ -104,7 +117,7 @@ export default function SearchForm({ value, onChange, onSubmit }: SearchFormProp
           describeChild
         >
           <FormControlLabel
-            sx={{ mx: 0 }}
+            sx={{ mx: spacings.none }}
             label="Exact phrase"
             control={
               <Checkbox
@@ -120,7 +133,7 @@ export default function SearchForm({ value, onChange, onSubmit }: SearchFormProp
         id="exact-phrase-help"
         variant="body2"
         color="text.secondary"
-        sx={{ mt: 0.75 }}
+        sx={{ mt: spacings.xs }}
       >
         Exact phrase applies to multiple words, such as “Microsoft Outlook”. NVD search
         may still match word prefixes for a single keyword.

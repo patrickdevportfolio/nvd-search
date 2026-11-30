@@ -5,7 +5,7 @@ import { Link as RouterLink, Route, Routes, useLocation } from 'react-router-dom
 import AppHeader from '../components/AppHeader'
 import StatusPanel from '../components/StatusPanel'
 import { createStore } from '../store/store'
-import { contentWidth, gutters } from '../theme/layout'
+import { contentWidth, gutters, spacings } from '../theme/layout'
 import { darkTheme, lightTheme } from '../theme/theme'
 import DetailPage from '../views/DetailPage'
 import SearchPage from '../views/SearchPage'
@@ -41,7 +41,7 @@ export default function App() {
               top: 12,
               left: 12,
               zIndex: 1500,
-              p: 1.5,
+              p: spacings.md,
               color: 'text.primary',
               bgcolor: 'background.paper',
               transform: 'translateY(-200%)',
@@ -74,8 +74,13 @@ export default function App() {
                 path="*"
                 element={
                   <Stack
-                    spacing={2}
-                    sx={{ maxWidth: contentWidth, mx: 'auto', px: gutters, py: 4 }}
+                    spacing={spacings.lg}
+                    sx={{
+                      maxWidth: contentWidth,
+                      mx: 'auto',
+                      px: gutters,
+                      py: spacings.section,
+                    }}
                   >
                     <StatusPanel
                       kind="empty"
@@ -100,7 +105,7 @@ export default function App() {
             <Typography
               variant="body2"
               color="text.secondary"
-              sx={{ maxWidth: contentWidth, mx: 'auto', px: gutters, py: 2.5 }}
+              sx={{ maxWidth: contentWidth, mx: 'auto', px: gutters, py: spacings.xl }}
             >
               Data from the{' '}
               <Link

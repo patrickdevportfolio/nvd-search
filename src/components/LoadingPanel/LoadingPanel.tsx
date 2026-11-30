@@ -1,3 +1,4 @@
+import { spacings } from '../../theme/layout'
 import { Box, Paper, Skeleton, Stack } from '@mui/material'
 import type { LoadingPanelProps } from './LoadingPanel.types'
 
@@ -25,13 +26,13 @@ export default function LoadingPanel({ kind }: LoadingPanelProps) {
       </Box>
       <Stack
         aria-hidden="true"
-        spacing={1.5}
+        spacing={spacings.md}
       >
         {[0, 1, 2].map((index) => (
           <Paper
             key={index}
             variant="outlined"
-            sx={{ p: 2.5 }}
+            sx={{ p: spacings.xl }}
           >
             <Skeleton
               width={isDetail ? '40%' : '24%'}

@@ -7,7 +7,7 @@ import { getRateLimitNotice } from '../../api/utils/getRateLimitNotice'
 import CveRecord from '../../components/CveRecord'
 import LoadingPanel from '../../components/LoadingPanel'
 import StatusPanel from '../../components/StatusPanel'
-import { contentWidth, gutters } from '../../theme/layout'
+import { contentWidth, gutters, spacings } from '../../theme/layout'
 
 export default function DetailPage() {
   const { cveId = '' } = useParams()
@@ -57,8 +57,13 @@ export default function DetailPage() {
 
   return (
     <Stack
-      spacing={2}
-      sx={{ maxWidth: contentWidth, mx: 'auto', px: gutters, py: { xs: 3, sm: 5 } }}
+      spacing={spacings.lg}
+      sx={{
+        maxWidth: contentWidth,
+        mx: 'auto',
+        px: gutters,
+        py: { xs: spacings.xxl, sm: spacings.sectionWide },
+      }}
     >
       <Button
         component={Link}

@@ -2,6 +2,7 @@ import { createTheme } from '@mui/material/styles'
 import type { ThemeOptions } from '@mui/material/styles'
 import { breakpoints } from './layout'
 import { darkPalette, lightPalette } from './palettes'
+import { fontWeights } from './typography'
 
 const sharedOptions = {
   breakpoints: {
@@ -14,17 +15,17 @@ const sharedOptions = {
   typography: {
     fontFamily: '"Segoe UI", system-ui, sans-serif',
     h1: {
-      fontWeight: 720,
+      fontWeight: fontWeights.heavy,
       letterSpacing: '-0.04em',
       lineHeight: 1.12,
     },
     h2: {
-      fontWeight: 700,
+      fontWeight: fontWeights.bold,
       letterSpacing: '-0.025em',
     },
     button: {
       textTransform: 'none',
-      fontWeight: 700,
+      fontWeight: fontWeights.bold,
     },
   },
   components: {

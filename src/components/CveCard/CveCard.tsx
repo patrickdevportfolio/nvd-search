@@ -1,3 +1,5 @@
+import { fontWeights } from '../../theme/typography'
+import { spacings } from '../../theme/layout'
 import ArrowRightAlt from '@mui/icons-material/ArrowRightAlt'
 import { Chip, Link, Paper, Stack, Typography } from '@mui/material'
 import { Link as RouterLink } from 'react-router-dom'
@@ -10,12 +12,12 @@ export default function CveCard({ record, search }: CveCardProps) {
     <Paper
       component="article"
       variant="outlined"
-      sx={{ p: { xs: 2, sm: 2.5 } }}
+      sx={{ position: 'relative', p: { xs: spacings.lg, sm: spacings.xl } }}
     >
-      <Stack spacing={1.25}>
+      <Stack spacing={spacings.smPlus}>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
-          spacing={1}
+          spacing={spacings.sm}
           sx={{ justifyContent: 'space-between' }}
         >
           <Typography
@@ -30,9 +32,16 @@ export default function CveCard({ record, search }: CveCardProps) {
               sx={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 0.5,
-                fontWeight: 700,
+                gap: spacings.xxs,
+                fontWeight: fontWeights.bold,
                 overflowWrap: 'anywhere',
+                '&::after': {
+                  content: '""',
+                  display: { xs: 'block', sm: 'none' },
+                  position: 'absolute',
+                  inset: 0,
+                  borderRadius: 'inherit',
+                },
               }}
             >
               {record.id}
@@ -45,7 +54,7 @@ export default function CveCard({ record, search }: CveCardProps) {
           <Stack
             direction="row"
             useFlexGap
-            spacing={0.75}
+            spacing={spacings.xs}
             sx={{ flexWrap: 'wrap' }}
           >
             <ScoreBadge score={record.score} />

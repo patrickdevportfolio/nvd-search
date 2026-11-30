@@ -1,6 +1,6 @@
-import { contentWidth, gutters } from '../../theme/layout'
+import { contentWidth, gutters, spacings } from '../../theme/layout'
 
-const cardOverlap = 20
+const cardOverlap = spacings.xl
 
 const content = {
   maxWidth: contentWidth,
@@ -15,21 +15,21 @@ export const searchPageStyles = {
   heroContent: {
     ...content,
     pt: {
-      xs: 3,
-      sm: 5,
+      xs: spacings.xxl,
+      sm: spacings.sectionWide,
     },
     pb: {
-      xs: `${cardOverlap + 24}px`,
-      sm: `${cardOverlap + 32}px`,
+      xs: `calc(${cardOverlap} + ${spacings.xxl})`,
+      sm: `calc(${cardOverlap} + ${spacings.section})`,
     },
   },
   searchContent: {
     ...content,
     position: 'relative',
-    mt: `-${cardOverlap}px`,
+    mt: `-${cardOverlap}`,
     pb: {
-      xs: 3,
-      sm: 5,
+      xs: spacings.xxl,
+      sm: spacings.sectionWide,
     },
   },
 } as const
