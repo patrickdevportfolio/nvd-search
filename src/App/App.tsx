@@ -1,3 +1,4 @@
+import { appStyles } from './App.styles'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Box, CssBaseline, Link, Stack, ThemeProvider, Typography } from '@mui/material'
 import { Provider } from 'react-redux'
@@ -47,17 +48,7 @@ export default function App() {
           <Box
             component="a"
             href="#main-content"
-            sx={{
-              position: 'fixed',
-              top: 12,
-              left: 12,
-              zIndex: 1500,
-              p: spacings.md,
-              color: 'text.primary',
-              bgcolor: 'background.paper',
-              transform: 'translateY(-200%)',
-              '&:focus': { transform: 'none' },
-            }}
+            sx={appStyles.skipLink}
           >
             Skip to content
           </Box>
@@ -86,12 +77,7 @@ export default function App() {
                 element={
                   <Stack
                     spacing={spacings.lg}
-                    sx={{
-                      maxWidth: contentWidth,
-                      mx: 'auto',
-                      px: gutters,
-                      py: spacings.section,
-                    }}
+                    sx={appStyles.notFound}
                   >
                     <StatusPanel
                       kind="empty"

@@ -1,3 +1,4 @@
+import { searchFormStyles } from './SearchForm.styles'
 import { spacings } from '../../theme/layout'
 import SearchIcon from '@mui/icons-material/Search'
 import {
@@ -57,15 +58,7 @@ export default function SearchForm({
           Search
         </Button>
       </Stack>
-      <Box
-        sx={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: spacings.sm,
-          alignItems: 'center',
-          mt: spacings.lg,
-        }}
-      >
+      <Box sx={searchFormStyles.filters}>
         <Tooltip
           title="Show CVEs whose CVSS v3 severity matches the selected level."
           describeChild

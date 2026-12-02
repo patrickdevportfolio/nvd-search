@@ -1,7 +1,7 @@
+import { scrollToTopStyles } from './ScrollToTop.styles'
 import ArrowUpward from '@mui/icons-material/ArrowUpward'
 import { IconButton, useMediaQuery } from '@mui/material'
 import { useEffect, useState } from 'react'
-import { spacings } from '../../theme/layout'
 import type { ScrollToTopProps } from './ScrollToTop.types'
 
 export default function ScrollToTop({ searchInput }: ScrollToTopProps) {
@@ -38,20 +38,7 @@ export default function ScrollToTop({ searchInput }: ScrollToTopProps) {
           searchInput.current?.focus({ preventScroll: true })
         }
       }}
-      sx={{
-        position: 'fixed',
-        bottom: `calc(${spacings.lg} + env(safe-area-inset-bottom))`,
-        right: `calc(${spacings.lg} + env(safe-area-inset-right))`,
-        zIndex: (theme) => theme.zIndex.fab,
-        width: 44,
-        height: 44,
-        color: 'primary.main',
-        bgcolor: 'background.paper',
-        border: 1,
-        borderColor: 'divider',
-        boxShadow: 2,
-        '&:hover': { bgcolor: 'background.paper' },
-      }}
+      sx={scrollToTopStyles.button}
     >
       <ArrowUpward />
     </IconButton>

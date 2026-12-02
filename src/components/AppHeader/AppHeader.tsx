@@ -1,28 +1,18 @@
+import { appHeaderStyles } from './AppHeader.styles'
 import { Box, FormControlLabel, Stack, Switch } from '@mui/material'
 import { Link } from 'react-router-dom'
-import { contentWidth, gutters, spacings } from '../../theme/layout'
+import { spacings } from '../../theme/layout'
 import type { AppHeaderProps } from './AppHeader.types'
 
 export default function AppHeader({ isDark, onThemeChange }: AppHeaderProps) {
   return (
     <Box
       component="header"
-      sx={{
-        bgcolor: 'surfaces.header',
-        borderBottom: 1,
-        borderColor: 'divider',
-      }}
+      sx={appHeaderStyles.header}
     >
       <Stack
         direction="row"
-        sx={{
-          maxWidth: contentWidth,
-          mx: 'auto',
-          px: gutters,
-          py: spacings.md,
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
+        sx={appHeaderStyles.content}
       >
         <Box
           component={Link}

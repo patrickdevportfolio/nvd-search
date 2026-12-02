@@ -1,3 +1,4 @@
+import { detailPageStyles } from './DetailPage.styles'
 import ArrowBack from '@mui/icons-material/ArrowBack'
 import { Button, Stack } from '@mui/material'
 import { skipToken } from '@reduxjs/toolkit/query'
@@ -7,7 +8,7 @@ import { getRateLimitNotice } from '../../api/utils/getRateLimitNotice'
 import CveRecord from '../../components/CveRecord'
 import LoadingPanel from '../../components/LoadingPanel'
 import StatusPanel from '../../components/StatusPanel'
-import { contentWidth, gutters, spacings } from '../../theme/layout'
+import { spacings } from '../../theme/layout'
 
 export default function DetailPage() {
   const { cveId = '' } = useParams()
@@ -58,12 +59,7 @@ export default function DetailPage() {
   return (
     <Stack
       spacing={spacings.lg}
-      sx={{
-        maxWidth: contentWidth,
-        mx: 'auto',
-        px: gutters,
-        py: { xs: spacings.xxl, sm: spacings.sectionWide },
-      }}
+      sx={detailPageStyles.layout}
     >
       <Button
         component={Link}

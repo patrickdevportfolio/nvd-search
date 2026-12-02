@@ -1,3 +1,4 @@
+import { statusPanelStyles } from './StatusPanel.styles'
 import { fontWeights } from '../../theme/typography'
 import { spacings } from '../../theme/layout'
 import CloudOff from '@mui/icons-material/CloudOff'
@@ -31,17 +32,7 @@ export default function StatusPanel({
         spacing={spacings.md}
         sx={{ alignItems: 'center', textAlign: 'center' }}
       >
-        <Box
-          sx={{
-            display: 'grid',
-            placeItems: 'center',
-            width: 52,
-            height: 52,
-            borderRadius: 2,
-            color: 'primary.main',
-            bgcolor: 'action.hover',
-          }}
-        >
+        <Box sx={statusPanelStyles.icon}>
           <Icon aria-hidden="true" />
         </Box>
         <Box role={role}>

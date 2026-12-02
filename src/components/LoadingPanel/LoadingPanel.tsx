@@ -1,3 +1,4 @@
+import { loadingPanelStyles } from './LoadingPanel.styles'
 import { spacings } from '../../theme/layout'
 import { Box, Paper, Skeleton, Stack } from '@mui/material'
 import type { LoadingPanelProps } from './LoadingPanel.types'
@@ -13,14 +14,7 @@ export default function LoadingPanel({ kind }: LoadingPanelProps) {
     >
       <Box
         component="span"
-        sx={{
-          position: 'absolute',
-          width: '1px',
-          height: '1px',
-          overflow: 'hidden',
-          clipPath: 'inset(50%)',
-          whiteSpace: 'nowrap',
-        }}
+        sx={loadingPanelStyles.screenReaderLabel}
       >
         {label}
       </Box>

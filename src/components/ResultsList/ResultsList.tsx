@@ -1,3 +1,4 @@
+import { resultsListStyles } from './ResultsList.styles'
 import { fontWeights } from '../../theme/typography'
 import { spacings } from '../../theme/layout'
 import {
@@ -58,12 +59,7 @@ export default function ResultsList({
         component="ul"
         spacing={spacings.md}
         {...(isMobile && pageCount > 1 ? swipe : {})}
-        sx={{
-          m: spacings.none,
-          p: spacings.none,
-          listStyle: 'none',
-          touchAction: { xs: 'pan-y pinch-zoom', sm: 'auto' },
-        }}
+        sx={resultsListStyles.list}
       >
         {records.map((record) => (
           <Box
@@ -87,21 +83,7 @@ export default function ResultsList({
           siblingCount={0}
           boundaryCount={isMobile ? 0 : 1}
           color="primary"
-          sx={{
-            width: { xs: '100%', sm: 'auto' },
-            '& .MuiPagination-ul': {
-              justifyContent: { xs: 'space-between', sm: 'flex-start' },
-              flexWrap: { xs: 'nowrap', sm: 'wrap' },
-            },
-            '& button.MuiPaginationItem-root': {
-              minWidth: { xs: 44, sm: 32 },
-              minHeight: { xs: 44, sm: 32 },
-              mx: { xs: spacings.none },
-            },
-            '& .MuiPaginationItem-icon': {
-              fontSize: { xs: '1.5rem', sm: '1.25rem' },
-            },
-          }}
+          sx={resultsListStyles.pagination}
         />
       )}
     </Stack>

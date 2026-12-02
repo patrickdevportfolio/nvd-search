@@ -4,7 +4,7 @@ import OpenInNew from '@mui/icons-material/OpenInNew'
 import { Box, Divider, Link, Paper, Stack, Typography } from '@mui/material'
 import { formatDate } from '../../utils/formatDate'
 import ScoreBadge from '../ScoreBadge'
-import { panel } from './CveRecord.styles'
+import { panel, cveRecordStyles } from './CveRecord.styles'
 import type { CveRecordProps } from './CveRecord.types'
 
 export default function CveRecord({ record }: CveRecordProps) {
@@ -22,11 +22,7 @@ export default function CveRecord({ record }: CveRecordProps) {
           >
             <Typography
               component="h1"
-              sx={{
-                typography: 'h1',
-                fontSize: { xs: '2rem', sm: '3rem' },
-                overflowWrap: 'anywhere',
-              }}
+              sx={cveRecordStyles.title}
             >
               {record.id}
             </Typography>
